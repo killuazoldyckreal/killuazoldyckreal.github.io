@@ -1,305 +1,86 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta property="og:title" content="Coder Killua">
-        <meta property="og:site_name" content="Coder Killua">
-        <meta property="og:description" content="A passionate student developer curious, driven, and immersed in the world of programming and technology.">
-        <meta property="og:image" content="/media/killua.PNG">
-        <meta property="og:image:width" content="1200">
-        <meta property="og:image:height" content="630">
-        <meta property="og:type" content="profile">
-        <title>Coder Killua</title>
-        <link rel="icon" href="media/killua.PNG" type="image/png"></head>
-    <body><!-- partial:index.partial.html -->
-        <link href='https://fonts.googleapis.com/css?family=Lato:300,400,700' rel='stylesheet' type='text/css'>
-        <div id="topbar">
-            <span id="custom-span">Step into my coding realm.</span>
-            <div id="button-division">
-                <button id="btn01">About Me</button>
-                <button id="btn02">Projects</button>
-                <button id="btn03">Social Handles</button>
-                <button id="discordbutton1">DISCORD</button>
-                <button id="discordbutton2">GITHUB</button>
-            </div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070810">
+  <meta name="description" content="Killua — student developer, curious builder and creative coder. Explore projects and experiments in an interactive 3D universe.">
+  <meta property="og:title" content="CODER KILLUA — Into the unknown">
+  <meta property="og:description" content="A student developer's corner of the internet. Explore the work, skills and experiments of Killua.">
+  <meta property="og:image" content="/media/killua.PNG">
+  <title>CODER KILLUA — Into the unknown</title>
+  <link rel="icon" href="media/killua.PNG" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="styles/site.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <div id="loader"><div class="loader-mark">ENTERING THE VOID</div></div>
+  <canvas id="universe" aria-label="Interactive 3D galaxy. Drag to rotate the scene and select floating project objects."></canvas>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="progress"><span id="progress-fill"></span></div>
+  <div id="cursor" aria-hidden="true"></div>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Coder Killua home">K<span style="color:var(--cyan)">/</span>KILLUA</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#about">ABOUT</a><a href="#skills">SKILLS</a><a href="#projects">WORK</a><a href="#contact" class="nav-contact">CONTACT ↗</a>
+        <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false">MOTION: ON</button>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" id="home" data-scene="0">
+        <div class="hero-copy">
+          <div class="eyebrow">A LITTLE CURIOUS. A LOT CREATIVE.</div>
+          <h1>HELLO,<br><span class="outline">I'M</span> <span class="accent">KILLUA.</span></h1>
+          <p class="hero-sub">I turn curiosity into code, ideas into experiments, and late-night thoughts into things that work.</p>
+          <div class="hero-actions">
+            <a class="button primary magnetic" href="#projects">EXPLORE MY WORK <span>↗</span></a>
+            <a class="button magnetic" href="#about">GET TO KNOW ME <span>↓</span></a>
+          </div>
+          <div class="hero-note"><span>●</span> STUDENT DEVELOPER &nbsp; / &nbsp; ALWAYS LEARNING</div>
         </div>
-        <div id='stars'></div>
-        <div id='stars2'></div>
-        <div id='stars3'></div>
-        <div id='title' class="section">
-            <span id="title-title"> CODER KILLUA </span>
-            <br>
-            <span id="title-tag"> I'm not lazy, I'm just buffering. </span>
+        <div class="hero-scroll">SCROLL TO TRAVEL</div>
+      </section>
+      <section class="section" id="about" data-scene="1">
+        <div class="section-inner">
+          <div class="section-head"><div><div class="section-index">01 / ORIGIN</div><h2>Curiosity is<br>my <em>starting point.</em></h2></div><p class="section-intro">A little about the person behind the pixels, commits and experiments.</p></div>
+          <div class="about-grid">
+            <div><p class="about-copy">Hey, I'm <strong>Killua</strong> — a student developer fascinated by the inner workings of computers and the possibilities code can bring to life. I started exploring programming during high school, and I've been learning by building, experimenting and following curiosity ever since.</p><p class="about-copy">Programming is my hobby. The internet is my classroom. And there's always another idea waiting to be explored.</p><div class="about-stats"><div class="stat"><strong>∞</strong><span>Things to learn</span></div><div class="stat"><strong>01</strong><span>Curious mind</span></div><div class="stat"><strong>24/7</strong><span>Idea loading</span></div></div></div>
+            <div class="portrait-frame"><img src="media/killua.PNG" alt="Killua profile artwork" loading="lazy"></div>
+          </div>
         </div>
-        <div class="section section1">
-            <h2>About</h2>
-            <p>Hello, I'm Killua, a student developer fascinated by the intricacies of programming and technology. My journey into this field began during my high school years, when I delved into the captivating realm of coding. While my passion for computer science was not directly inspired by any particular individuals, I was captivated by the inner workings of computers and the remarkable possibilities they offered. Witnessing the immense potential of this technology, I became enthralled by its complexities and the wonders it could bring to life. </p>
+      </section>
+      <section class="section" id="skills" data-scene="2">
+        <div class="section-inner">
+          <div class="section-head"><div><div class="section-index">02 / TOOLKIT</div><h2>Learning by<br><em>doing.</em></h2></div><p class="section-intro">Every skill is a new tool in the kit. Hover the 3D nodes in the scene to discover the stack.</p></div>
+          <div class="skills-layout"><p class="skills-orbit-note">I work with Python, JavaScript and the web platform, and I'm currently learning Java. Alongside code, I'm exploring databases, web development and version control. The orbiting constellation is interactive — try selecting a skill node.</p><div class="skill-list" id="skill-list"></div></div>
         </div>
-        <div class="section section2">
-            <h2>Experience & Skills</h2>
-            <p>I have experience working with various programming languages, including Python, JavaScript, and HTML/CSS. I am currently learning Java to expand my skills further. Alongside programming, I also have knowledge in web development, database management, and version control systems like Git. </p>
+      </section>
+      <section class="section" id="projects" data-scene="3">
+        <div class="section-inner">
+          <div class="section-head"><div><div class="section-index">03 / SELECTED WORK</div><h2>Small ideas.<br><em>Real builds.</em></h2></div><p class="section-intro">A few things I've made along the way. Select a card or its 3D twin floating in the universe.</p></div>
+          <div class="project-grid" id="project-grid"></div>
         </div>
-        <div id="other-projects" class="section section3 styles__Container-sc-6kr4bx-0 juRKNx">
-            <h2>Github repos</h2>
-            <div class="other-projects-container">
-                <div class="project">
-                    <div class="tab"></div>
-                    <div class="container">
-                        <div class="header">
-                            <h3>Coder Killua</h3>
-                        </div>
-                        <div class="description">
-                            <p>Present your skills and projects with our versatile portfolio website template.</p>
-                        </div>
-                        <div class="footer">
-                            <div class="techs">
-                                <span class="plang">HTML</span>
-                            </div>
-                            <div class="redirects">
-                                <a target="_blank" href="https://github.com/killuazoldyckreal/killuazoldyckreal.github.io">
-                                    <span style="box-sizing: border-box; display: inline-block; overflow: hidden; width: initial; height: initial; background: none; opacity: 1; border: 0px none; margin: 0px; padding: 0px; position: relative; max-width: 100%;">
-                                        <span style="box-sizing: border-box; display: block; width: initial; height: initial; background: none; opacity: 1; border: 0px none; margin: 0px; padding: 0px; max-width: 100%;">
-                                            <img style="display: block; max-width: 100%; width: initial; height: initial; background: none; opacity: 1; border: 0px none; margin: 0px; padding: 0px;" alt="" aria-hidden="true" src="data:image/svg+xml,%3csvg%20
-																								xmlns=%27http://www.w3.org/2000/svg%27%20version=%271.1%27%20width=%2732%27%20height=%2732%27/%3e">
-                                        </span>
-                                        <img alt="GitHub" src="media/github.svg" decoding="async" data-nimg="intrinsic" class="giticon" srcset="media/github.svg 1x, media/github.svg 2x">
-                                    </span>
-                                </a>
-                                <a target="_blank" href="https://killuazoldyck.is-a.dev/">
-                                    <svg class="redirect-icon" stroke="currentColor" fill="none" stroke-width="0" viewBox="0 0 24 24" color="#f7f7ff" style="color: rgb(247, 247, 255);" height="32" width="32" xmlns="http://www.w3.org/2000/svg">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                                    </svg>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="project">
-                    <div class="tab"></div>
-                    <div class="container">
-                        <div class="header">
-                            <h3>Kaya</h3>
-                        </div>
-                        <div class="description">
-                            <p>Elevate your Discord server's experience with our advanced music bot.</p>
-                        </div>
-                        <div class="footer">
-                            <div class="techs">
-                                <span class="plang">Python</span>
-                            </div>
-                            <div class="redirects">
-                                <a target="_blank" href="https://github.com/killuazoldyckreal/Kaya">
-                                    <span style="box-sizing: border-box; display: inline-block; overflow: hidden; width: initial; height: initial; background: none; opacity: 1; border: 0px none; margin: 0px; padding: 0px; position: relative; max-width: 100%;">
-                                        <span style="box-sizing: border-box; display: block; width: initial; height: initial; background: none; opacity: 1; border: 0px none; margin: 0px; padding: 0px; max-width: 100%;">
-                                            <img style="display: block; max-width: 100%; width: initial; height: initial; background: none; opacity: 1; border: 0px none; margin: 0px; padding: 0px;" alt="" aria-hidden="true" src="data:image/svg+xml,%3csvg%20
-																										xmlns=%27http://www.w3.org/2000/svg%27%20version=%271.1%27%20width=%2732%27%20height=%2732%27/%3e">
-                                        </span>
-                                        <img alt="GitHub" src="media/github.svg" decoding="async" data-nimg="intrinsic" class="giticon" srcset="media/github.svg 1x, media/github.svg 2x">
-                                    </span>
-                                </a>
-                                <a target="_blank" href="https://github.com/killuazoldyckreal/Kaya">
-                                    <svg class="redirect-icon" stroke="currentColor" fill="none" stroke-width="0" viewBox="0 0 24 24" color="#f7f7ff" style="color: rgb(247, 247, 255);" height="32" width="32" xmlns="http://www.w3.org/2000/svg">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                                    </svg>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="project">
-                    <div class="tab"></div>
-                    <div class="container">
-                        <div class="header">
-                            <h3>Telecord</h3>
-                        </div>
-                        <div class="description">
-                            <p>Bot made for exchanging messages between telegram and discord</p>
-                        </div>
-                        <div class="footer">
-                            <div class="techs">
-                                <span class="plang">Python</span>
-                            </div>
-                            <div class="redirects">
-                                <a target="_blank" href="https://github.com/killuazoldyckreal/Telecord">
-                                    <span style="box-sizing: border-box; display: inline-block; overflow: hidden; width: initial; height: initial; background: none; opacity: 1; border: 0px none; margin: 0px; padding: 0px; position: relative; max-width: 100%;">
-                                        <span style="box-sizing: border-box; display: block; width: initial; height: initial; background: none; opacity: 1; border: 0px none; margin: 0px; padding: 0px; max-width: 100%;">
-                                            <img style="display: block; max-width: 100%; width: initial; height: initial; background: none; opacity: 1; border: 0px none; margin: 0px; padding: 0px;" alt="" aria-hidden="true" src="data:image/svg+xml,%3csvg%20
-																												xmlns=%27http://www.w3.org/2000/svg%27%20version=%271.1%27%20width=%2732%27%20height=%2732%27/%3e">
-                                        </span>
-                                        <img alt="GitHub" src="media/github.svg" decoding="async" data-nimg="intrinsic" class="giticon" srcset="media/github.svg 1x, media/github.svg 2x">
-                                    </span>
-                                </a>
-                                <a target="_blank" href="https://github.com/killuazoldyckreal/Telecord">
-                                    <svg class="redirect-icon" stroke="currentColor" fill="none" stroke-width="0" viewBox="0 0 24 24" color="#f7f7ff" style="color: rgb(247, 247, 255);" height="32" width="32" xmlns="http://www.w3.org/2000/svg">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                                    </svg>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="project">
-                    <div class="tab"></div>
-                    <div class="container">
-                        <div class="header">
-                            <h3>Password Craft</h3>
-                        </div>
-                        <div class="description">
-                            <p>Generate customized passwords with strength indicators.</p>
-                        </div>
-                        <div class="footer">
-                            <div class="techs">
-                                <span class="plang">HTML</span>
-                            </div>
-                            <div class="redirects">
-                                <a target="_blank" href="https://github.com/killuazoldyckreal/Password-Generator">
-                                    <span style="box-sizing: border-box; display: inline-block; overflow: hidden; width: initial; height: initial; background: none; opacity: 1; border: 0px none; margin: 0px; padding: 0px; position: relative; max-width: 100%;">
-                                        <span style="box-sizing: border-box; display: block; width: initial; height: initial; background: none; opacity: 1; border: 0px none; margin: 0px; padding: 0px; max-width: 100%;">
-                                            <img style="display: block; max-width: 100%; width: initial; height: initial; background: none; opacity: 1; border: 0px none; margin: 0px; padding: 0px;" alt="" aria-hidden="true" src="data:image/svg+xml,%3csvg%20
-																														xmlns=%27http://www.w3.org/2000/svg%27%20version=%271.1%27%20width=%2732%27%20height=%2732%27/%3e">
-                                        </span>
-                                        <img alt="GitHub" src="media/github.svg" decoding="async" data-nimg="intrinsic" class="giticon" srcset="media/github.svg 1x, media/github.svg 2x">
-                                    </span>
-                                </a>
-                                <a target="_blank" href="https://passwordcraft.netlify.app/">
-                                    <svg class="redirect-icon" stroke="currentColor" fill="none" stroke-width="0" viewBox="0 0 24 24" color="#f7f7ff" style="color: rgb(247, 247, 255);" height="32" width="32" xmlns="http://www.w3.org/2000/svg">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                                    </svg>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      </section>
+      <section class="section" id="contact" data-scene="4">
+        <div class="section-inner">
+          <div class="section-index">04 / NEXT TRANSMISSION</div>
+          <div class="contact-panel"><div class="kicker">THE UNIVERSE IS BIG. SAY HELLO.</div><h2>Have an idea?<br><em>Let's connect.</em></h2><p class="section-intro">I'm always happy to meet curious people, talk about projects or discover something new.</p><div class="contact-links" id="contact-links"></div></div>
         </div>
-        <div class="section section4">
-            <h2>Social Media Handles</h2>
-            <ul id="social-ul">
-                <li class="social-li">
-                    <a href="https://discord.com/invite/btFBfhzD4N" class="social-a">
-                        <i class="fab fa-discord" aria-hidden="true"></i>
-                    </a>
-                </li>
-                <li class="social-li">
-                    <a href="https://twitter.com/coderkillua" class="social-a">
-                        <i class="fab fa-twitter" aria-hidden="true"></i>
-                    </a>
-                </li>
-                <li class="social-li">
-                    <a href="https://github.com/killuazoldyckreal" class="social-a">
-                        <i class="fab fa-github" aria-hidden="true"></i>
-                    </a>
-                </li>
-                <li class="social-li">
-                    <a href="https://www.instagram.com/coderkillua/" class="social-a">
-                        <i class="fab fa-instagram" aria-hidden="true"></i>
-                    </a>
-                </li>
-            </ul>
-        </div>
-        <!-- partial -->
-        <script>
-            document.getElementById("discordbutton1").addEventListener("click", function() {
-                window.open("https://discord.com/invite/btFBfhzD4N", "_blank");
-            });
-        </script>
-        <script>
-            document.getElementById("discordbutton2").addEventListener("click", function() {
-                window.open("https://github.com/killuazoldyckreal", "_blank");
-            });
-        </script>
-        <script>
-            document.getElementById("btn01").addEventListener("click", function() {
-                document.querySelector('.section1').scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        </script>
-        <script>
-            document.getElementById("btn02").addEventListener("click", function() {
-                document.getElementById('other-projects').scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        </script>
-        <script>
-            document.getElementById("btn03").addEventListener("click", function() {
-                document.querySelector('.section4').scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        </script>
-        <script>
-            // Function to remove buttons based on screen width
-            function removeButtons() {
-                var screenWidth = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
-                // If screen width is less than or equal to 480px
-                if (screenWidth <= 480) {
-                    var btn01 = document.getElementById("btn01");
-                    if (btn01) {
-                        btn01.remove();
-                    }
-                    var btn02 = document.getElementById("btn02");
-                    if (btn02) {
-                        btn02.remove();
-                    }
-                    var btn03 = document.getElementById("btn03");
-                    if (btn03) {
-                        btn03.remove();
-                    }
-                } else {
-                    // If screen width is greater than 480px and buttons are not already present
-				    var buttonDivision = document.getElementById("button-division");
-				    var discordButton1 = document.getElementById("discordbutton1");
-				    
-				    // Ensure btn01 exists, otherwise create and append it before discordButton1
-				    var btn01 = document.getElementById("btn01");
-				    if (!btn01) {
-				        btn01 = document.createElement("button");
-				        btn01.id = "btn01";
-				        btn01.textContent = "About Me";
-				        buttonDivision.insertBefore(btn01, discordButton1);
-				    }
-				
-				    // Ensure btn02 exists, otherwise create and append it before discordButton1
-				    var btn02 = document.getElementById("btn02");
-				    if (!btn02) {
-				        btn02 = document.createElement("button");
-				        btn02.id = "btn02";
-				        btn02.textContent = "Projects";
-				        btn01.insertAdjacentElement('afterend', btn02);
-				    }
-				
-				    // Ensure btn03 exists, otherwise create and append it before discordButton1
-				    var btn03 = document.getElementById("btn03");
-				    if (!btn03) {
-				        btn03 = document.createElement("button");
-				        btn03.id = "btn03";
-				        btn03.textContent = "Social Handles";
-				        btn02.insertAdjacentElement('afterend', btn03);
-				    }
-                }
-            }
-            // Initial call to remove buttons based on initial screen width
-            removeButtons();
-            // Listen for resize event to handle changes in screen width
-            window.addEventListener('resize', function(event) {
-                // Call removeButtons function when the window is resized
-                removeButtons();
-            });
-            window.addEventListener('DOMContentLoaded', function(event) {
-                removeButtons();
-            });
-        </script>
-        <link rel="stylesheet" href="css/background.css">
-        <link rel="stylesheet" href="css/body.css">
-        <link rel="stylesheet" href="css/buttons.css">
-        <link rel="stylesheet" href="css/section.css">
-        <link rel="stylesheet" href="css/github.css">
-        <link rel="stylesheet" type="text/css" media="only screen and (max-device-width: 480px)" href="css/mobile.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-        <link rel="stylesheet" href="css/neon-void.css">
-        <script src="js/neon-void.js" defer></script>
-    </body>
+      </section>
+    </main>
+    <footer><span>© <span id="year"></span> CODER KILLUA</span><span>MADE WITH CURIOSITY & A LITTLE BIT OF CHAOS ✦</span></footer>
+  </div>
+  <aside class="section-dots" aria-label="Section navigation" id="section-dots"></aside>
+  <button class="terminal-fab" id="terminal-toggle" type="button">⌘ OPEN TERMINAL</button>
+  <div class="terminal-panel" id="terminal-panel"><div class="kicker">KILLUA.SHELL / LOCAL SESSION</div><div class="terminal-output" id="terminal-output" aria-live="polite">Welcome to the void terminal. Type "help" to see commands.</div><form class="terminal-form" id="terminal-form"><input id="terminal-input" aria-label="Terminal command" placeholder="type a command..." autocomplete="off"><button>RUN</button></form></div>
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="project-modal"><button class="modal-close" id="modal-close" aria-label="Close project details">×</button><div class="kicker" id="modal-kicker"></div><h3 id="modal-title"></h3><p id="modal-description"></p><div class="tags" id="modal-tags"></div><div class="modal-actions" id="modal-actions"></div></div></div>
+  <div class="palette-backdrop" id="palette-backdrop"><div class="palette"><input id="palette-input" type="search" placeholder="Jump to a section or action...  (Esc to close)" aria-label="Command palette"><div class="palette-results" id="palette-results"></div></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
 </html>
