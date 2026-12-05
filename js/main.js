@@ -236,7 +236,7 @@ try {
     const geo=i%2?new THREE.OctahedronGeometry(.12+Math.random()*.18,0):new THREE.TetrahedronGeometry(.16+Math.random()*.16);
     const mesh=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:i%3?0x8b78e8:0x65dce9,wireframe:true,transparent:true,opacity:.35}));
     mesh.position.set((Math.random()-.5)*17,(Math.random()-.5)*9,Math.random()*-27-2);
-    mesh.userData.floatSeed=Math.random()*6.28;world.add(mesh);
+    mesh.userData.floatSeed=Math.random()*6.28;mesh.userData.baseY=mesh.position.y;world.add(mesh);
   }
   sceneReady=true;
 } catch(error) {
@@ -284,20 +284,21 @@ function animate(){
   if(!sceneReady||!renderer)return;
   const time=clock.getElapsedTime();
   const sceneZ=9-scrollProgress*31;
-  camera.position.x=smooth(camera.position.x,Math.sin(time*.14)*.45+targetRotation.y*.5,.035);
-  camera.position.y=smooth(camera.position.y,1+Math.sin(time*.22)*.25-targetRotation.x*.4,.035);
+  const motionOn=!reducedMotion&&!document.body.classList.contains("motion-off");
+  camera.position.x=smooth(camera.position.x,(motionOn?Math.sin(time*.14)*.45:0)+targetRotation.y*.5,.035);
+  camera.position.y=smooth(camera.position.y,1+(motionOn?Math.sin(time*.22)*.25:0)-targetRotation.x*.4,.035);
   camera.position.z=smooth(camera.position.z,sceneZ+13,.045);
   camera.lookAt(targetRotation.y*.45,targetRotation.x*.35,sceneZ);
   currentRotation.x=smooth(currentRotation.x,targetRotation.x,.04);
   currentRotation.y=smooth(currentRotation.y,targetRotation.y,.04);
   world.rotation.x=currentRotation.x*.22;
-  world.rotation.y=currentRotation.y*.22+time*(reducedMotion?0:.018);
-  if(!reducedMotion){
+  world.rotation.y=currentRotation.y*.22+(motionOn?time*.018:0);
+  if(motionOn){
     galaxy.rotation.z=time*.012;
     core.rotation.y=time*.18;core.rotation.x=time*.08;
     skillMeshes.forEach((mesh,i)=>{const b=mesh.userData.base;mesh.position.y=b.y+Math.sin(time*1.2+i)*.16;mesh.rotation.x=time*.4+i;mesh.rotation.y=time*.5+i*.4;});
     projectMeshes.forEach((mesh,i)=>{mesh.position.y=mesh.userData.base.y+Math.sin(time*.8+i)*.12;mesh.rotation.z=Math.sin(time*.35+i)*.035;});
-    world.children.forEach(child=>{if(child.userData.floatSeed!==undefined){child.rotation.x=time*.2+child.userData.floatSeed;child.rotation.y=time*.15;child.position.y+=Math.sin(time*.7+child.userData.floatSeed)*.0009;}});
+    world.children.forEach(child=>{if(child.userData.floatSeed!==undefined){child.rotation.x=time*.2+child.userData.floatSeed;child.rotation.y=time*.15;child.position.y=child.userData.baseY+Math.sin(time*.7+child.userData.floatSeed)*.12;}});
   }
   renderer.render(scene,camera);
 }
