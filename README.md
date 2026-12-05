@@ -1,20 +1,43 @@
-# Intoduction
-- 👋 Hi, I’m @killuazoldyckreal
+# Coder Killua — Interactive 3D Portfolio
 
-<img src="https://komarev.com/ghpvc/?username=killuazoldyckreal&label=Profile%20views&color=0e75b6&style=for-the-badge" alt="killuazoldyckreal"/>
+A from-scratch portfolio experience built with semantic HTML, original CSS and vanilla JavaScript + Three.js. The site uses a persistent procedural 3D universe that responds to page scroll, pointer movement and direct object selection.
 
-## About Me
-- 👨‍💻 Programming is my hobby.
-- 🌐 Self-taught in Python, HTML, CSS, and a bit of JavaScript.
-- 📚 Learning online has been my path.
-- 🚀 My main focus is on my career right now.
-- 🌟 Maybe someday you'll find some awesome projects in my repositories!
+## Experience
 
-Feel free to connect with me and explore my journey into the world of coding
-- [Mail](mailto:killuazodyckreal1987@gmail.com)
+- Procedural spiral galaxy and deep-field star particles
+- Scroll-linked camera travel through the scene
+- Draggable 3D universe with interactive project panels and skill orbs
+- Project detail modal, responsive glass UI and 3D hover tilt
+- Command palette (`Ctrl/Cmd + K`) and local terminal
+- Motion toggle, reduced-motion support and mobile quality scaling
 
-### Github stats
-----------------
-<p align="center">
-<img src="https://github-stats-alpha.vercel.app/api/?username=killuazoldyckreal&cc=000&tc=fff&ic=2153a3&bc=fff" align="left">
-</p>
+## Run locally
+
+Because the project uses native JavaScript modules and an import map, serve it over HTTP:
+
+```bash
+python -m http.server 8000
+# open http://localhost:8000
+```
+
+Three.js is loaded from jsDelivr. No build step or package installation is required.
+
+## Customize content
+
+Edit `js/data.js` to update the profile, skills, social links and project entries. The 3D project panels and HTML project cards are generated from the same data.
+
+## Repository structure
+
+```
+index.html
+styles/site.css
+js/
+  data.js
+  main.js
+media/
+  killua.PNG
+  github.svg
+CNAME
+```
+
+The 3D scene is authored for this portfolio; it does not reuse the previous site's HTML, CSS or JavaScript.
